@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinSense AI Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(600px at 50% 50%, rgba(255,255,255,0.1), #0f172a);
+      transition: background 0.2s ease;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      background: radial-gradient(400px at var(--x, 50%) var(--y, 50%), rgba(255,255,255,0.15), transparent);
+      transition: background 0.05s ease;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col items-center justify-start p-4 pt-6 relative overflow-hidden">
+
+  <!-- Centered Top Heading, always visible -->
+  <header class="w-full flex justify-center mb-8 md:mb-16">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-wide drop-shadow-lg text-center">SkinSense</h1>
+  </header>
+
+  <!-- Cards grid, with enough top margin for mobile -->
+  <main class="w-full max-w-5xl mx-auto z-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="relative rounded-3xl overflow-hidden shadow-lg bg-gray-800/60">
+        <img src="https://www.indiewire.com/wp-content/uploads/2024/06/Screen-Shot-2024-06-26-at-9.04.36-AM.png?w=1414&h=700&crop=1"
+             alt=""
+             class="object-cover w-full h-72 md:h-96 transition-transform duration-300 opacity-80 select-none pointer-events-none">
+        <!-- Gradient for readable text -->
+        <div class="absolute inset-0 flex items-end">
+          <div class="w-full bg-gradient-to-t from-black/90 via-black/70 to-transparent px-6 pb-8 pt-16 text-white">
+            <h3 class="text-2xl font-bold mb-2">Know your Skin</h3>
+            <p class="text-base mb-4 leading-relaxed opacity-95">
+              23 parametric analysis of your skin which will help you to take care of yourself better
+            </p>
+            <div class="flex items-center space-x-3 mb-4 text-base">
+              <span class="bg-white/20 text-white px-3 py-1 rounded-full">Must do</span>
+            </div>
+            <a href="/skinanalysis" class="bg-white text-black font-semibold rounded-full px-6 py-2 hover:bg-gray-200 transition inline-block text-center">Try now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="relative rounded-3xl overflow-hidden shadow-lg bg-gray-800/60">
+        <img src="https://i.ytimg.com/vi/52kC2KKpUT0/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGGUgUShLMA8=&rs=AOn4CLD-ZSgZI5DGHEfO2iZNdZ7OwnOaUw"
+             alt=""
+             class="object-cover w-full h-72 md:h-96 transition-transform duration-300 opacity-80 select-none pointer-events-none">
+        <div class="absolute inset-0 flex items-end">
+          <div class="w-full bg-gradient-to-t from-black/90 via-black/70 to-transparent px-6 pb-8 pt-16 text-white">
+            <h3 class="text-2xl font-bold mb-2">Hairline Analysis</h3>
+            <p class="text-base mb-4 leading-relaxed opacity-95">
+              Protect yourself from early onset of hairfall or baldness. Know your pattern and save yourself.
+            </p>
+            <div class="flex items-center space-x-3 mb-4 text-base">
+              <span class="bg-white/20 text-white px-3 py-1 rounded-full">Easy to do</span>
+            </div>
+            <button class="bg-white text-black font-semibold rounded-full px-6 py-2 hover:bg-gray-200 transition inline-block text-center opacity-80 cursor-not-allowed" disabled>
+              Coming Soon
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Cursor Light Script -->
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      document.body.style.setProperty('--x', `${e.clientX}px`);
+      document.body.style.setProperty('--y', `${e.clientY}px`);
+    });
+  </script>
+</body>
+</html>
